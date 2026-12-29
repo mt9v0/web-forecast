@@ -1,0 +1,289 @@
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Roboto+Condensed:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    padding: 35px;
+    color: white;
+}
+
+/* Основная белая арка */
+
+.weather-frame {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border: 12px solid #ffffff;
+    box-shadow: 0 0 0 2px #d5d5d5;
+}
+
+/* Общая стилистика текста */
+
+h1, h2, p, span, button, #temperature,
+#description, #clock, #date {
+    text-shadow:
+        2px 2px 0 #000000,
+        -1px -1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px 1px 0 #000000;
+}
+
+/* Поисковая строка */
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    padding: 0 0 12px;
+    background: white;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 3px inset #bcbcbc;
+    background: white;
+    color: black;
+    font-family: 'VT323', monospace;
+    font-size: 25px;
+    padding: 5px 10px;
+    text-shadow: none;
+}
+
+.search-bar button,
+.status-bar button {
+    padding: 5px 15px;
+    background: #bcbcbc;
+    border: 3px outset #eeeeee;
+    color: black;
+    font-family: 'VT323', monospace;
+    font-size: 25px;
+    cursor: pointer;
+    text-shadow: none;
+}
+
+.search-bar button:active,
+.status-bar button:active {
+    border-style: inset;
+}
+
+/* Синяя полоса */
+
+.blue-strip {
+    height: 48px;
+    background: #21105b;
+}
+
+/* Основной фон: оранжевый в синий */
+
+.weather-background {
+    min-height: 650px;
+    background: linear-gradient(
+        to top,
+        #d45a08 0%,
+        #a83c23 35%,
+        #52234f 65%,
+        #21105b 100%
+    );
+}
+
+/* Заголовок с характерным скосом */
+
+.conditions-header {
+    height: 105px;
+    width: 80%;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        to bottom,
+        #e36b0a,
+        #713047
+    );
+
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.conditions-header h1 {
+    color: #ffeb00;
+    font-size: 43px;
+    line-height: 0.95;
+}
+
+.date-time {
+    text-align: center;
+    font-family: 'VT323', monospace;
+    font-size: 29px;
+    line-height: 1.1;
+    color: white;
+}
+
+/* Центральная кобальтовая панель */
+
+.weather-panel {
+    width: 82%;
+    min-height: 540px;
+    margin: 0 auto;
+
+    padding: 25px;
+
+    background: #202e70;
+
+    border-left: 10px solid #377bc5;
+    border-right: 10px solid #377bc5;
+
+    box-shadow:
+        inset 8px 0 15px rgba(80, 145, 255, 0.5),
+        inset -8px 0 15px rgba(80, 145, 255, 0.5),
+        0 0 12px #3479dc;
+}
+
+/* Погодные показатели */
+
+.weather-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    min-height: 310px;
+}
+
+.temperature-block {
+    text-align: center;
+}
+
+#temperature {
+    font-family: 'VT323', monospace;
+    font-size: 85px;
+    color: white;
+}
+
+#description {
+    font-size: 38px;
+    color: white;
+}
+
+#weatherIcon {
+    width: 170px;
+    height: 150px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.weather-details {
+    padding-top: 10px;
+}
+
+.weather-details h2 {
+    font-size: 34px;
+    color: #ffeb00;
+    margin-bottom: 12px;
+}
+
+.weather-details p {
+    font-size: 27px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+/* Прогноз */
+
+.forecast-section {
+    border-top: 2px solid #6686ca;
+    padding-top: 20px;
+}
+
+.forecast-section h2 {
+    color: #ffeb00;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Нижняя панель */
+
+.status-bar {
+    min-height: 55px;
+    background: #21105b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 15px;
+    gap: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+}
+
+/* Адаптация */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .weather-frame {
+        border-width: 5px;
+    }
+
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-bar input {
+        flex-basis: 100%;
+    }
+
+    .conditions-header {
+        width: 100%;
+        height: 95px;
+        padding: 10px;
+    }
+
+    .conditions-header h1 {
+        font-size: 29px;
+    }
+
+    .date-time {
+        font-size: 21px;
+    }
+
+    .weather-panel {
+        width: 94%;
+        padding: 15px 10px;
+    }
+
+    .weather-information {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-details h2 {
+        font-size: 27px;
+    }
+
+    .weather-details p {
+        font-size: 23px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-bar {
+        flex-wrap: wrap;
+    }
+}
