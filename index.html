@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Station 2003</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="weather-frame">
+
+    <section class="search-bar">
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city..."
+        >
+
+        <button id="locationBtn" title="Current location">◎</button>
+        <button id="goBtn">GO</button>
+        <button id="resetBtn">RESET</button>
+    </section>
+
+    <div class="blue-strip"></div>
+
+    <main class="weather-background">
+
+        <header class="conditions-header">
+
+            <h1>CURRENT<br>CONDITIONS</h1>
+
+            <div class="date-time">
+                <div id="clock">--:--:-- AM</div>
+                <div id="date">MON JAN 01</div>
+            </div>
+
+        </header>
+
+        <section class="weather-panel">
+
+            <div class="weather-information">
+
+                <div class="temperature-block">
+
+                    <div id="temperature">--°</div>
+
+                    <div id="description">LOADING...</div>
+
+                </div>
+
+                <div class="weather-details">
+
+                    <h2 id="cityName">CURRENT LOCATION</h2>
+
+                    <p>Humidity:
+                        <span id="humidity">--%</span>
+                    </p>
+
+                    <p>Wind:
+                        <span id="wind">--</span>
+                    </p>
+
+                    <p>Feels like:
+                        <span id="feelsLike">--°</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <section class="forecast-section">
+
+                <h2>WEATHER FORECAST</h2>
+
+                <div id="forecast" class="forecast-grid">
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="status-bar">
+        <span id="lastUpdate">LAST UPDATE: --:--:--</span>
+        <button id="refreshBtn">REFRESH</button>
+    </footer>
+
+</div>
+
+</body>
+</html>
