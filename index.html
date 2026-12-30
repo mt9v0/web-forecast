@@ -6,23 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Station 2003</title>
     <link rel="stylesheet" href="style.css">
+    <script src="storage.js" defer></script>
+    <script src="weather.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 <body>
 
 <div class="weather-frame">
 
-    <section class="search-bar">
+    <section class="location-section">
+
+    <select id="citySelect">
+        <option value="">SELECT CITY</option>
+    </select>
+
+    <div class="city-search">
         <input
             type="text"
             id="cityInput"
-            placeholder="Enter city..."
+            list="citySuggestions"
+            placeholder="ENTER CITY..."
+            autocomplete="off"
         >
 
-        <button id="locationBtn" title="Current location">◎</button>
-        <button id="goBtn">GO</button>
-        <button id="resetBtn">RESET</button>
-    </section>
+        <datalist id="citySuggestions"></datalist>
+
+        <p id="cityError"></p>
+    </div>
+
+    <button id="locationBtn" title="Use current location">◎</button>
+    <button id="goBtn">GO</button>
+    <button id="addCityBtn">+ CITY</button>
+    <button id="resetBtn">RESET</button>
+
+</section>
+
+<p id="loadingStatus" role="status"></p>
 
     <div class="blue-strip"></div>
 
